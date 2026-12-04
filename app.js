@@ -5,8 +5,9 @@
   const KEY = 'mbti93_progress_v1';
   const SHARE_CODE = 'SZKIXAX73E';
   const IS_WECHAT = /MicroMessenger/i.test(navigator.userAgent || '');
+  const NEEDS_CODE = /app-tencent\.workbuddy\.host$/i.test(location.hostname || '');
   const BASE_URL = location.origin + location.pathname +
-    ((location.search || '').indexOf('sharecode=') >= 0 ? location.search : '?sharecode=' + SHARE_CODE);
+    ((location.search || '').indexOf('sharecode=') >= 0 ? location.search : (NEEDS_CODE ? '?sharecode=' + SHARE_CODE : ''));
   const WEIGHT = [2, 1, 0, 1, 2];
   const LABELS = ['A 明显', 'A 略偏', '说不清', 'B 略偏', 'B 明显'];
   const ROLES = ['主导功能', '辅助功能', '第三功能', '劣势功能'];
