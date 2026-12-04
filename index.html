@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#faf8f5">
+<meta name="description" content="MBTI 完整版性格测试：93 道迫选题、四维度计分、16 型人格深度解读与认知功能栈。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MBTI 完整版性格测试 · 93 题">
+<meta property="og:description" content="93 道迫选题，四维度计分，16 型人格深度解读。认识自己，从一次认真的回答开始。">
+<meta property="og:image" content="https://mbti-full-test-31478.app-tencent.workbuddy.host/share-cover.png?sharecode=SZKIXAX73E">
+<meta itemprop="image" content="https://mbti-full-test-31478.app-tencent.workbuddy.host/share-cover.png?sharecode=SZKIXAX73E">
+<title>MBTI 完整版性格测试 · 93 题</title>
+<link rel="stylesheet" href="styles.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <a class="brand" href="#" data-go="home">
+    <span class="brand-mark">M<span>BTI</span></span>
+    <span class="brand-sub">完整版 · 93 题</span>
+  </a>
+  <nav class="nav">
+    <button class="nav-link" data-go="atlas">16 型图鉴</button>
+    <button class="nav-link" data-go="about">关于测试</button>
+    <button class="nav-link nav-share" id="nav-share">分享 / 扫码</button>
+  </nav>
+</header>
+<div class="wx-tip hidden" id="wx-tip">在微信中打开 · 点右上角「···」即可分享给朋友</div>
+
+<main id="app">
+  <!-- 首页 -->
+  <section class="view view-home" id="view-home">
+    <div class="hero">
+      <div class="eyebrow"><span class="dot"></span> 基于四维度模型的完整自测</div>
+      <h1>认识自己，<br><em>从一次认真的回答开始</em></h1>
+      <p class="hero-lead">93 道迫选题，覆盖精力方向、信息获取、决策依据与生活方式四个维度。<br>约 12–18 分钟，得到属于你的 16 型人格完整解读。</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary btn-lg" id="btn-start">开始完整测试 <span class="arrow">→</span></button>
+        <button class="btn btn-ghost btn-lg hidden" id="btn-resume">继续上次进度</button>
+        <button class="btn btn-outline btn-lg" id="btn-qr">微信扫码 / 分享</button>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-item"><b>93</b><span>道迫选题</span></div>
+        <div class="meta-sep"></div>
+        <div class="meta-item"><b>4</b><span>个核心维度</span></div>
+        <div class="meta-sep"></div>
+        <div class="meta-item"><b>16</b><span>型人格解读</span></div>
+        <div class="meta-sep"></div>
+        <div class="meta-item"><b>8</b><span>种认知功能</span></div>
+      </div>
+    </div>
+
+    <div class="home-grid">
+      <article class="info-card"><span class="ic-num">01</span><h3>五级迫选，而非简单二选一</h3><p>每题给出两种相反倾向，用「明显 / 略微 / 说不清」表达强度，既得到类型，也得到倾向的清晰度。</p></article>
+      <article class="info-card"><span class="ic-num">02</span><h3>结果不止四个字母</h3><p>除四维得分外，还提供主导—辅助—第三—劣势的认知功能栈、优势与盲点、职业方向、关系与成长建议。</p></article>
+      <article class="info-card"><span class="ic-num">03</span><h3>随时中断，随时回来</h3><p>进度自动保存在本机浏览器，可返回改答案，也能把专属结果链接分享给朋友对照。</p></article>
+    </div>
+    <div class="home-foot" id="home-foot"></div>
+  </section>
+
+  <!-- 答题 -->
+  <section class="view view-quiz hidden" id="view-quiz">
+    <div class="quiz-wrap">
+      <div class="progress-head">
+        <div class="progress-label"><span id="q-index">第 1 题</span><span class="dim-pill" id="q-dim">精力方向</span></div>
+        <div class="progress-count" id="q-count">1 / 93</div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="q-fill"></div></div>
+      <div class="quiz-card" id="quiz-card">
+        <div class="q-hint">哪一句更像平时的你？</div>
+        <div class="option-desc" id="q-a"></div>
+        <div class="scale" id="q-scale"></div>
+        <div class="option-desc" id="q-b"></div>
+      </div>
+      <div class="quiz-foot">
+        <button class="btn btn-ghost btn-sm" id="btn-prev">← 上一题</button>
+        <div class="quiz-tip">可用键盘 <kbd>1</kbd>–<kbd>5</kbd> 快速选择</div>
+        <button class="btn btn-text" id="btn-quit">退出测试</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 结果 -->
+  <section class="view view-result hidden" id="view-result">
+    <div id="result-content"></div>
+  </section>
+
+  <!-- 图鉴 -->
+  <section class="view view-atlas hidden" id="view-atlas">
+    <div class="page-head">
+      <div class="eyebrow"><span class="dot"></span> PERSONALITY ATLAS</div>
+      <h2>16 型人格图鉴</h2>
+      <p>按四个气质族群分组。点开任意一型，查看完整解读。</p>
+    </div>
+    <div id="atlas-content"></div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="view view-about hidden" id="view-about">
+    <div class="page-head">
+      <div class="eyebrow"><span class="dot"></span> ABOUT THE TEST</div>
+      <h2>关于这套测试</h2>
+      <p>把规则讲清楚，结果才值得参考。</p>
+    </div>
+    <div id="about-content"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div>MBTI 完整版性格测试 · 93 题自测工具</div>
+  <div class="footer-note">基于 MBTI 理论模型的自编自测量表，非官方授权量表，不构成心理诊断或人事评估依据。结果仅供自我探索与沟通参考。</div>
+</footer>
+
+<div class="modal hidden" id="qr-modal">
+  <div class="modal-mask" data-close="1"></div>
+  <div class="modal-box">
+    <button class="modal-x" data-close="1" aria-label="关闭">×</button>
+    <h3>在微信里打开与分享</h3>
+    <p class="modal-lead">长按识别下方二维码，或把链接发给朋友；也可以点右上角「···」直接分享本页。</p>
+    <img class="qr-img" src="wechat-qrcode.png" alt="MBTI 完整版测试二维码">
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="qr-copy">复制测试链接</button>
+      <a class="btn btn-ghost" href="wechat-share-card.png" download="MBTI完整版-微信分享卡片.png">打开分享卡片</a>
+    </div>
+    <div class="modal-foot">微信中可长按二维码识别，或长按图片保存后发朋友圈；扫码进入的是完整测试首页。</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
