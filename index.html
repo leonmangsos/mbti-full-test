@@ -54,7 +54,7 @@
     </div>
 
     <div class="home-grid">
-      <article class="info-card"><span class="ic-num">01</span><h3>五级迫选，而非简单二选一</h3><p>每题给出两种相反倾向，用「明显 / 略微 / 说不清」表达强度，既得到类型，也得到倾向的清晰度。</p></article>
+      <article class="info-card"><span class="ic-num">01</span><h3>五级迫选，而非简单二选一</h3><p>每题上下两句相反倾向（A = 上句，B = 下句），用「更符合 / 略符合 / 说不清」表达哪句更像你，既得到类型，也得到倾向的清晰度。</p></article>
       <article class="info-card"><span class="ic-num">02</span><h3>结果不止四个字母</h3><p>除四维得分外，还提供主导—辅助—第三—劣势的认知功能栈、优势与盲点、职业方向、关系与成长建议。</p></article>
       <article class="info-card"><span class="ic-num">03</span><h3>随时中断，随时回来</h3><p>进度自动保存在本机浏览器，可返回改答案，也能把专属结果链接分享给朋友对照。</p></article>
     </div>
@@ -70,14 +70,18 @@
       </div>
       <div class="progress-track"><div class="progress-fill" id="q-fill"></div></div>
       <div class="quiz-card" id="quiz-card">
-        <div class="q-hint">哪一句更像平时的你？</div>
+        <div class="q-hint">下面两句，哪一句更像平时的你？</div>
+        <div class="scale-guide">
+          选 <b class="g-a">A</b> = <b>上面这句</b>更符合你；选 <b class="g-b">B</b> = <b>下面这句</b>更符合你；<b>说不清</b> = 两句都差不多。
+          <span>A、B 只是句子编号，不代表对错或好坏。</span>
+        </div>
         <div class="option-desc" id="q-a"></div>
         <div class="scale" id="q-scale"></div>
         <div class="option-desc" id="q-b"></div>
       </div>
       <div class="quiz-foot">
         <button class="btn btn-ghost btn-sm" id="btn-prev">← 上一题</button>
-        <div class="quiz-tip">可用键盘 <kbd>1</kbd>–<kbd>5</kbd> 快速选择</div>
+        <div class="quiz-tip">键盘 <kbd>1</kbd>–<kbd>5</kbd> 对应从左到右五个选项</div>
         <button class="btn btn-text" id="btn-quit">退出测试</button>
       </div>
     </div>

@@ -9,7 +9,7 @@
   const BASE_URL = location.origin + location.pathname +
     ((location.search || '').indexOf('sharecode=') >= 0 ? location.search : (NEEDS_CODE ? '?sharecode=' + SHARE_CODE : ''));
   const WEIGHT = [2, 1, 0, 1, 2];
-  const LABELS = ['A 明显', 'A 略偏', '说不清', 'B 略偏', 'B 明显'];
+  const LABELS = ['A 更符合', 'A 略符合', '说不清', 'B 略符合', 'B 更符合'];
   const ROLES = ['主导功能', '辅助功能', '第三功能', '劣势功能'];
   const DIM_ORDER = ['EI', 'SN', 'TF', 'JP'];
   const $ = function (s) { return document.querySelector(s); };
@@ -110,7 +110,7 @@
     $('#q-a').innerHTML = '<span class="q-badge">A</span><span>' + esc(q.a) + '</span>';
     $('#q-b').innerHTML = '<span class="q-badge">B</span><span>' + esc(q.b) + '</span>';
     $('#q-scale').innerHTML = LABELS.map(function (l, i) {
-      return '<button class="scale-btn' + (answers[idx] === i ? ' on' : '') + (i === 2 ? ' mid' : '') + '" data-v="' + i + '" aria-label="' + l + '">' +
+      return '<button class="scale-btn ' + (i < 2 ? 'side-a' : i > 2 ? 'side-b' : 'mid') + (answers[idx] === i ? ' on' : '') + '" data-v="' + i + '" aria-label="' + l + '">' +
         '<span class="bubble">' + (i === 2 ? '○' : (i < 2 ? 'A' : 'B')) + '</span><span class="lbl">' + l + '</span></button>';
     }).join('');
     $('#btn-prev').disabled = idx === 0;
@@ -288,7 +288,8 @@
           '<div><b>' + o.leftName + '</b>：' + o.leftDesc + '</div><div><b>' + o.rightName + '</b>：' + o.rightDesc + '</div></div></div>';
       }).join('') + '</div>' +
       '<div class="card"><h3>怎么计分</h3><p class="card-sub">' + N + ' 题按四个维度分组，题序经过固定打乱，选项左右方向也已随机化。</p>' +
-      '<div class="steps"><div class="step"><b>五级迫选</b><p>每题两句对立描述，选「明显」记 2 分，「略偏」记 1 分，「说不清」不计分，分数归给对应的一端。</p></div>' +
+      '<div class="steps"><div class="step"><b>A / B 是什么意思</b><p>每题给出上下两句相反的描述，上面那句标为 A、下面那句标为 B，只是句子编号。选 A 表示上面那句更符合你，选 B 表示下面那句更符合你，与对错、好坏无关；同一维度的句子左右位置已随机打乱。</p></div>' +
+      '<div class="step"><b>五级迫选</b><p>五个选项从左到右为「A 更符合、A 略符合、说不清、B 略符合、B 更符合」；「更符合」记 2 分，「略符合」记 1 分，「说不清」不计分，分数归给该句所属的一端。</p></div>' +
       '<div class="step"><b>维度归类</b><p>四个维度分别累计两端得分，取较高的一端组成类型代码；两端的差距同时决定倾向清晰度。</p></div>' +
       '<div class="step"><b>深度解读</b><p>依据类型输出认知功能栈、优势与盲点、职业方向、关系与成长建议，并生成可分享的结果链接。</p></div></div></div>' +
       '<div class="card"><h3>使用说明与边界</h3><div class="disclaimer">' +
