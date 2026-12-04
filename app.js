@@ -287,8 +287,8 @@
           '<span>' + o.name + '</span></div><p class="ad-intro">' + o.intro + '</p><div class="ad-ends">' +
           '<div><b>' + o.leftName + '</b>：' + o.leftDesc + '</div><div><b>' + o.rightName + '</b>：' + o.rightDesc + '</div></div></div>';
       }).join('') + '</div>' +
-      '<div class="card"><h3>怎么计分</h3><p class="card-sub">' + N + ' 题按四个维度分组，题序经过固定打乱，选项左右方向也已随机化。</p>' +
-      '<div class="steps"><div class="step"><b>A / B 是什么意思</b><p>每题给出上下两句相反的描述，上面那句标为 A、下面那句标为 B，只是句子编号。选 A 表示上面那句更符合你，选 B 表示下面那句更符合你，与对错、好坏无关；同一维度的句子左右位置已随机打乱。</p></div>' +
+      '<div class="card"><h3>怎么计分</h3><p class="card-sub">' + N + ' 题按四个维度分组，题序经过固定打乱，哪句话作为 A 或 B 也已随机化。</p>' +
+      '<div class="steps"><div class="step"><b>A / B 是什么意思</b><p>每题左右并排两句相反的描述：左边标为 A、右边标为 B，只是句子编号。选 A 表示左边那句更符合你，选 B 表示右边那句更符合你，与对错、好坏无关；下方五个选项同样从左到右连续过渡，越靠左越偏 A、越靠右越偏 B。</p></div>' +
       '<div class="step"><b>五级迫选</b><p>五个选项从左到右为「A 更符合、A 略符合、说不清、B 略符合、B 更符合」；「更符合」记 2 分，「略符合」记 1 分，「说不清」不计分，分数归给该句所属的一端。</p></div>' +
       '<div class="step"><b>维度归类</b><p>四个维度分别累计两端得分，取较高的一端组成类型代码；两端的差距同时决定倾向清晰度。</p></div>' +
       '<div class="step"><b>深度解读</b><p>依据类型输出认知功能栈、优势与盲点、职业方向、关系与成长建议，并生成可分享的结果链接。</p></div></div></div>' +
